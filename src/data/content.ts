@@ -12,9 +12,9 @@ export const profile = {
     'Write a few sentences about who you are here. Where you are from, what you do, what you care about.',
     'A second paragraph works well for what you are learning right now and what you want to build next.',
   ],
-  email: 'you@example.com',
+  email: 'travisngo.business@gmail.com',
   github: 'https://github.com/your-username',
-  linkedin: 'https://linkedin.com/in/your-username',
+  linkedin: 'https://linkedin.com/in/travis-ngo-cse',
 };
 
 // Ranks are A (best) to E (worst), like a champion's ability sheet.
@@ -95,3 +95,64 @@ export const hobbies = [
   { name: 'Working Out', icon: '💪', note: 'Gotta stay fit for the Howling Abyss.' },
   { name: 'Music', icon: '🎧', note: 'Tell us what is on repeat.' },
 ];
+
+// ---------------------------------------------------------------------------
+// Resume. The page shows this content, and offers a "Download PDF" button if you
+// drop your resume at public/resume.pdf (it is served from the site root).
+// ---------------------------------------------------------------------------
+export const resume = {
+  file: '/resume.pdf',
+  education: [
+    {
+      title: 'University of Texas at Arlington',
+      sub: 'Bachelor of Science in Computer Science',
+      date: 'Expected June 2028',
+      place: 'Arlington, TX',
+      bullets: [
+        'Relevant coursework: Database Systems & File Structures, Algorithms & Data Structures, Computer Organization, Object-Oriented Programming, Operating Systems',
+      ],
+    },
+  ],
+  skills: [
+    { label: 'Languages', items: ['C', 'C++', 'Python', 'Java', 'SQL', 'TypeScript', 'R', 'JavaScript', 'HTML', 'CSS'] },
+    { label: 'Frameworks & Libraries', items: ['React', 'React Native', 'Next.js', 'Flask', 'FastAPI', 'OpenCV', 'YOLO'] },
+    { label: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'] },
+    { label: 'Tools', items: ['Linux/Unix', 'Git', 'GitHub', 'AWS', 'Copilot', 'Claude Code', 'NVIDIA Jetson', 'Cube Orange', 'LiDAR', 'Agile/Scrum'] },
+  ],
+  experience: [
+    {
+      title: 'Raytheon Autonomous Vehicle Competition',
+      sub: 'Software Engineer',
+      date: 'August 2026 – Current',
+      place: 'Arlington, TX',
+      bullets: [
+        'Led Agile sprint planning and product backlog prioritization for a 6-member Computer Science team developing a collaborative UAV-UGV autonomous system for GPS-denied navigation and target identification.',
+        'Coordinated cross-functional development efforts across computer vision, natural-language processing, embedded systems, and autonomous vehicle control by assigning sprint tasks, tracking progress, and addressing blockers.',
+        'Managed sprint goals, task estimates, burndown charts, and technical documentation to monitor deliverables and maintain alignment with Raytheon competition requirements and project milestones.',
+      ],
+    },
+    {
+      title: 'Koicha DTX',
+      sub: 'Software Engineer',
+      date: 'June 2025 – September 2025',
+      place: 'Dallas, TX',
+      bullets: [
+        "Developed and maintained the business's website, updating it according to new events and information and creating a responsive page that brought in new customers.",
+        'Collaborated with the business owner and partners to translate branding and marketing goals into functional website features.',
+        'Landing page that increased online presence and search engine optimization, contributing to a 10% increase in customer turnout at pop-up events based on customer surveys.',
+      ],
+    },
+  ],
+  leadership: [
+    {
+      title: 'Society of Asian Scientists and Engineers',
+      sub: 'House Leader',
+      date: 'Aug 2025 – May 2026',
+      place: 'Arlington, TX',
+      bullets: [
+        'Led a group of 20 students, fostering community and engagement by organizing monthly social and academic activities throughout the school year.',
+        'Planned and coordinated group events including hiking, bowling, potlucks, and study sessions, managing scheduling and communication to encourage consistent participation.',
+      ],
+    },
+  ],
+};

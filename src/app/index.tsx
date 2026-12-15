@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { Blob, Dot, Floaty } from '@/components/Floaty';
@@ -6,9 +6,7 @@ import { Card, Media } from '@/components/Card';
 import { CardRing } from '@/components/CardRing';
 import { Footer } from '@/components/Footer';
 import { Pill } from '@/components/Pill';
-import { Poro } from '@/components/Poro';
 import { Reveal } from '@/components/Reveal';
-import { Snow } from '@/components/Snow';
 import { Ticker } from '@/components/Ticker';
 import { Wave } from '@/components/Wave';
 import { hobbies, profile, projects, trips } from '@/data/content';
@@ -19,12 +17,17 @@ const doors = [
   { href: '/projects', title: 'Projects', blurb: 'Match history', emoji: '🛠️', tone: colors.sun },
   { href: '/travels', title: 'Travels', blurb: 'A tour of Runeterra', emoji: '🗺️', tone: colors.aurora },
   { href: '/hobbies', title: 'Hobbies', blurb: 'ARAM downtime', emoji: '🎮', tone: colors.skyDeep },
+  { href: '/resume', title: 'Resume', blurb: 'The short version', emoji: '📄', tone: colors.mist },
 ] as const;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Home() {
   const { width, height, titleSize, headingSize, compact } = useFluid();
+  const heroH = Math.max(height * 0.92, 620);
+  const imgH = Math.max(heroH, width / 2);
+  const imgW = imgH * 2;
+  const imgLeft = Math.min(0, Math.max(width - imgW, width / 2 - imgW * 0.64));
   const reelInset = Math.max(24, (width - MAX_WIDTH) / 2 + 24); // line the reel up with the heading column
   const stats = [
     { n: pad(projects.length), label: 'Projects in the collection' },
@@ -34,19 +37,32 @@ export default function Home() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.snow }}>
-      {/* HERO: full-bleed sky color, giant name, rotating card ring */}
-      <View style={[styles.hero, { minHeight: Math.max(height, 640) }]}>
-        <Snow />
+      {/* HERO: full-bleed Poro artwork (© Riot Games, credited in the footer) with the giant name over it */}
+      <View style={[styles.hero, { height: heroH }]}>
+        {/* The artwork is 2:1. We size it ourselves (cover-style) and slide it so the poro (~64% across) stays in frame. */}
+        <Image
+          source={require('../../assets/images/poro-hero.jpg')}
+          resizeMode="stretch"
+          accessibilityLabel="A happy poro leaping off a snowy rock in the mountains"
+          style={{ position: 'absolute', top: 0, left: imgLeft, width: imgW, height: imgH }}
+        />
+        <View style={styles.heroShade} pointerEvents="none" />
         <View style={styles.heroCenter}>
-          <Reveal>
-            <Poro size={compact ? 90 : 120} />
-          </Reveal>
           <Text numberOfLines={1} style={[styles.name, { fontSize: titleSize, lineHeight: titleSize * 0.95, letterSpacing: -titleSize * 0.06 }]}>
             {profile.name.toUpperCase()}
           </Text>
-          <Text style={styles.sub}>{profile.epithet}</Text>
-          <Text style={styles.heroMicro}>{profile.tagline}</Text>
+          <View style={styles.chip}>
+            <Text style={styles.sub}>{profile.epithet}</Text>
+            <Text style={styles.heroMicro}>{profile.tagline}</Text>
+          </View>
         </View>
+        <View style={styles.heroWave} pointerEvents="none">
+          <Wave bg="transparent" color={colors.sky} />
+        </View>
+      </View>
+
+      {/* Rotating card ring (web only) on a sky strip under the artwork */}
+      <View style={{ backgroundColor: colors.sky }}>
         <CardRing fade={colors.sky} />
       </View>
       <Wave bg={colors.sky} color={colors.snow} />
@@ -137,10 +153,13 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.sky, paddingTop: 100, overflow: 'hidden', justifyContent: 'space-between' },
-  heroCenter: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 24, gap: 6 },
-  name: { fontFamily: fonts.medium, color: colors.ink, textAlign: 'center', marginTop: 10 },
-  sub: { fontFamily: fonts.medium, fontSize: 22, color: colors.ink, opacity: 0.8, marginTop: 14 },
-  heroMicro: { ...micro, color: colors.ink, opacity: 0.6, marginTop: 8, textAlign: 'center' },
+  heroShade: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(255,255,255,0.12)' },
+  heroWave: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  heroCenter: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 60, gap: 6 },
+  name: { fontFamily: fonts.medium, color: colors.ink, textAlign: 'center', marginTop: 10, textShadowColor: 'rgba(255,255,255,0.65)', textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 24 },
+  chip: { alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.85)', borderRadius: 24, paddingVertical: 14, paddingHorizontal: 24, marginTop: 18, maxWidth: 560 },
+  sub: { fontFamily: fonts.medium, fontSize: 22, color: colors.ink },
+  heroMicro: { ...micro, color: colors.ink, marginTop: 6, textAlign: 'center' },
 
   band: { backgroundColor: colors.snow, paddingTop: 48, paddingBottom: 72, overflow: 'hidden' },
   wrap: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 24 },
